@@ -2,6 +2,12 @@ package com.ecs.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.webkit.JavascriptInterface;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -47,8 +53,44 @@ public class MainActivity extends Activity {
         setContentView(web, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setupWebView();
+        setupPush();
         String u = savedUrl();
         if (u.isEmpty()) askUrl(false); else web.loadUrl(u);
+    }
+
+    // ===== الإشعارات =====
+    static void createChannel(Context c) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm != null && nm.getNotificationChannel("faults") == null) {
+                NotificationChannel ch = new NotificationChannel("faults",
+                        c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription(c.getString(R.string.channel_desc));
+                ch.enableVibration(true);
+                nm.createNotificationChannel(ch);
+            }
+        }
+    }
+
+    private void setupPush() {
+        createChannel(this);
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
+        }
+        try {
+            com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
+                    .addOnSuccessListener(tok -> getSharedPreferences(PREFS, MODE_PRIVATE)
+                            .edit().putString("push_token", tok).apply());
+        } catch (Exception ignored) {
+            // google-services.json مش موجود: التطبيق يشتغل عادي من غير إشعارات
+        }
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public String getToken() {
+                return getSharedPreferences(PREFS, MODE_PRIVATE).getString("push_token", "");
+            }
+        }, "ECSApp");
     }
 
     private String savedUrl() {

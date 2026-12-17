@@ -1,6 +1,10 @@
 plugins {
     id 'com.android.application'
 }
+// ملف google-services.json لازم يتحط جوّه فولدر app (من Firebase). من غيره التطبيق يتبني بس من غير إشعارات.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
 android {
     namespace 'com.ecs.app'
     compileSdk 34
@@ -8,11 +12,15 @@ android {
         applicationId "com.ecs.app"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+dependencies {
+    implementation 'com.google.firebase:firebase-messaging:24.0.3'
+    implementation 'androidx.core:core:1.13.1'
 }

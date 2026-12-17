@@ -13,4 +13,6 @@
     <string name="retry">إعادة المحاولة</string>
     <string name="change_link">تغيير الرابط</string>
     <string name="press_again">اضغط رجوع مرة تانية للخروج</string>
+    <string name="channel_name">الأعطال</string>
+    <string name="channel_desc">إشعارات تسجيل الأعطال وإصلاحها</string>
 </resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "459919562161",
+    "project_id": "ecs-smart",
+    "storage_bucket": "ecs-smart.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:459919562161:android:8860d813f3dc1a84229990",
+        "android_client_info": {
+          "package_name": "com.ecs.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXx9E9r0iQG_v63RnRR44ovpO99-R-9dY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

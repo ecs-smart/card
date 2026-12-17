@@ -1,22 +1,17 @@
-ECS SYSTEM - تطبيق أندرويد (APK)
+ECS SYSTEM - تطبيق أندرويد (النسخة 1.1: مع إشعارات الأعطال)
 
-التطبيق بيفتح نظامك مباشرة (من غير iframe)، فكل حاجة بتشتغل زي ما هي في المتصفح.
+== الرفع على GitHub ==
+ارفع محتويات الفولدر ده على الريبو (بنفس الطريقة)، وحط معاها ملف google-services.json جوّه فولدر app
+(المسار النهائي: app/google-services.json). البناء بيشتغل لوحده من تاب Actions.
+من غير الملف ده التطبيق بيتبني عادي بس من غير إشعارات.
 
---- بناء الـ APK مجانًا على GitHub (من غير ما تنزّل أي برنامج) ---
-1) اعمل حساب على github.com، وبعدين New repository (اسمه أي حاجة، Private عادي).
-2) افتح الريبو > Add file > Upload files، واسحب كل محتويات الفولدر ده
-   (لازم يظهر معاها فولدر .github). وبعدين Commit changes.
-3) افتح تاب Actions. هتلاقي "Build APK" شغال لوحده، استنى حوالي 3-5 دقايق لحد ما يبقى علامة صح خضرا.
-   (لو مشتغلش: Actions > Build APK > Run workflow)
-4) افتح العملية اللي خلصت، وانزل لتحت لقسم Artifacts، ونزّل ECS-SYSTEM-apk. فك الـ zip هتلاقي app-debug.apk.
-5) ابعت الملف للتليفون وافتحه. أندرويد هيطلب تسمح بالتثبيت من المصدر ده، وافق.
-6) أول فتح: الصق رابط الـ Web App (https://script.google.com/macros/s/.../exec) مرة واحدة.
-
---- في Apps Script ---
-Deploy > Manage deployments > Edit > Version: New version > Deploy
-Execute as: Me | Who has access: Anyone
-
---- ملاحظات ---
-- لو عايز الرابط يتثبّت جوّه التطبيق، حطه في app/src/main/res/values/strings.xml في default_url قبل البناء.
-- لتغيير الرابط بعدين: لو النظام مفتحش هتظهر رسالة فيها زرار "تغيير الرابط".
-- زر الرجوع: ضغطتين للخروج.
+== إعداد Firebase (مرة واحدة) ==
+1) console.firebase.google.com > Add project > اسمه ECS (Analytics ممكن تقفلها).
+2) Add app > Android > Package name بالظبط: com.ecs.app > Register app > نزّل google-services.json.
+   (كمّل باقي الخطوات بـ Next/Continue من غير ما تعمل حاجة تانية.)
+3) Project settings (الترس) > Service accounts > Generate new private key > هينزل ملف JSON.
+4) في Apps Script: Project Settings (الترس) > Script properties > Add script property
+   Property: FCM_SA    Value: الصق محتوى ملف الـ JSON كله.
+5) حدّث Code (الباك إند) و Index (الواجهة) بالملفات الجديدة، وبعدين Deploy > Manage deployments > Edit > New version > Deploy.
+6) ثبّت الـ APK الجديد، افتحه، سجّل دخول، ووافق على إذن الإشعارات.
+7) تجربة: في محرر Apps Script اختار الدالة testPush > Run، لازم يوصلك إشعار.
