@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ECS SYSTEM</string>
+    <!-- لو عايز تثبّت رابط النظام جوّه التطبيق، حطه هنا. لو سيبته فاضي التطبيق هيطلبه مرة واحدة أول ما يفتح -->
+    <string name="default_url"></string>
+    <string name="link_title">رابط النظام</string>
+    <string name="link_msg">الصق رابط النظام (رابط Web App من Google Apps Script). هيتحفظ على التليفون.</string>
+    <string name="save">حفظ وفتح</string>
+    <string name="cancel">إلغاء</string>
+    <string name="bad_link">الرابط لازم يبدأ بـ https://script.google.com/</string>
+    <string name="offline_title">النظام مش بيفتح</string>
+    <string name="offline_msg">تأكد إن الإنترنت شغال وجرّب تاني.</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="change_link">تغيير الرابط</string>
+    <string name="press_again">اضغط رجوع مرة تانية للخروج</string>
+</resources>
